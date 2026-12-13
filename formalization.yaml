@@ -1,0 +1,126 @@
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 633 (Soifer): Simili-cuttability of every triangle for n ∉ {0, 2, 3, 5}"
+  description: >-
+    Standalone Lean 4 / Mathlib formalization of
+    Erdos633.IsSimiliCuttable.of_ne_zero_two_three_five from
+    google-deepmind/formal-conjectures (tagged `research solved` there, with a
+    `sorry` body): every non-degenerate triangle in ℝ² can be decomposed into n
+    mutually similar triangles (with pairwise disjoint interiors whose closed
+    interiors cover the triangle) for every natural number n ∉ {0, 2, 3, 5}.
+    The proof constructs explicit homothetic barycentric decompositions into
+    2m similar pieces for every m ≥ 2 and subdivides one piece into 4 similar
+    pieces (n ↦ n + 3) to cover all odd n ≥ 7.
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.MG", "math.CO"]
+  msc2020: ["51M04", "52C20", "05B45"]
+
+sources:
+  - title: "How Does One Cut a Triangle?"
+    authors:
+      - "Alexander Soifer"
+    id: "doi:10.1007/978-0-387-74651-7"
+    type: "book"
+    location: "Springer, 2nd edition (2009), Chapter 1"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Proves that every triangle is n-simili-cuttable for all n ∉ {0, 2, 3, 5}
+      via the 2m-piece strip construction and 1-to-4 subdivision.
+  - title: "Erdős Problem 633"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "maintainer of erdosproblems.com"
+    id: "https://www.erdosproblems.com/633"
+    type: "other"
+    relationship: "background"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: "Problem statement and references."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/11075412670e189a6584d65ed881311e1290f5a9/FormalConjectures/ErdosProblems/633.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0) of the unproved target statement
+      Erdos633.IsSimiliCuttable.of_ne_zero_two_three_five.
+
+status:
+  scope: >-
+    Proved: Erdos633.IsSimiliCuttable.of_ne_zero_two_three_five in the exact
+    formal-conjectures formulation. Not formalized: the converse existence of a
+    triangle not simili-cuttable into 2, 3, or 5 pieces
+    (exists_isSimiliCuttable_iff_ne_zero_two_three_five) or congruent cuttability.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos633.IsSimiliCuttable.of_ne_zero_two_three_five"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "AlpLab Cloud Agent Hub"
+      tool_setup: >-
+        AI agents wrote the Lean 4 proof against Mathlib, ported it to the
+        Lean module system on Lean v4.37.0-rc1 with a single Mathlib import
+        (Mathlib.Geometry.Euclidean.Similarity), and checked Solution against
+        Challenge with lake comparator across Lean default kernel, NanoDa, and
+        con-ron. No human edited the Lean source.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "0 USD (subscription-based usage)"
+        hardware: "one cloud virtual machine, used for compilation"
+      prompting_notes: >-
+        The human maintainer asked the agents to formalize statements tagged
+        `research solved` in google-deepmind/formal-conjectures and verify
+        them with Palomar Comparator.
+  spend_usd: "0 USD (subscription-based usage)"
+  notes: >-
+    Produced by AI agents and mechanically checked by Lean, NanoDa, and con-ron.
+
+fidelity:
+  divergences: >-
+    Challenge.lean reproduces Erdos633.IsSimiliCuttable and
+    Erdos633.IsSimiliCuttable.of_ne_zero_two_three_five verbatim from
+    FormalConjectures/ErdosProblems/633.lean at commit
+    11075412670e189a6584d65ed881311e1290f5a9, importing
+    Mathlib.Geometry.Euclidean.Similarity instead of FormalConjecturesUtil.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Statement compared verbatim with upstream 633.lean; mechanically checked
+    with lake comparator on Lean v4.37.0-rc1 (Lean default, NanoDa, con-ron).
+
+alignment:
+  namespaces:
+    - "Erdos633"
+  statements:
+    - source: "Soifer (2009), How Does One Cut a Triangle?, as stated in FormalConjectures/ErdosProblems/633.lean"
+      lean: "Erdos633.IsSimiliCuttable.of_ne_zero_two_three_five"
+      module: "Solution"
+      status: "proved"
+      note: "Statement identical to formal-conjectures."
+
+acknowledgements: >-
+  Mathlib; Alexander Soifer; Paul Erdős; Thomas Bloom (erdosproblems.com);
+  google-deepmind/formal-conjectures for the target statement.
