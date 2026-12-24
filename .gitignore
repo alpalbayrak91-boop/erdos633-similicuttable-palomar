@@ -1,3 +1,5 @@
 /.lake/
 /.cache/
 comparator.log
+__pycache__/
+*.pyc
